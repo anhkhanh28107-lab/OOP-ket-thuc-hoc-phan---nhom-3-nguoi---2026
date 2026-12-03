@@ -1,14 +1,16 @@
 #pragma once
 #include "Command.h"
+#include <cstddef>
 #include "Document.h"
 #include <string>
 
 class InsertCommand : public Command {
-    Document& doc;
-    int pos;
-    std::string text;
+private:
+    std::size_t pos_;
+    std::string text_;
 public:
-    InsertCommand(Document& d, int p, const std::string& t);
-    void execute() override;
-    void undo() override;
+    InsertCommand(std::size_t pos, const std::string& text);
+
+    void execute(Document& doc) override;
+    void undo(Document& doc) override;
 };
