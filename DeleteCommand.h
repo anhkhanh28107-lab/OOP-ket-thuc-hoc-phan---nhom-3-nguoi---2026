@@ -11,8 +11,9 @@ private:
     std::string deletedText_;
 
 public:
-    explicit DeleteCommand(const TextSpan& span);
+    explicit DeleteCommand(TextSpan span);
 
     void execute(Document& doc) override;
     void undo(Document& doc) override;
+    std::string describe() const override;
 };
