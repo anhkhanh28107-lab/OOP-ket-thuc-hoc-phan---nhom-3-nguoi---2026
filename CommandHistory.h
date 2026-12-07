@@ -10,7 +10,6 @@
 
 class CommandHistory {
 private:
-    // Container da hinh quan ly quyen so huu bang RAII (Rule of Zero)
     std::vector<std::unique_ptr<Command>> undoStack_;
     std::vector<std::unique_ptr<Command>> redoStack_;
 
